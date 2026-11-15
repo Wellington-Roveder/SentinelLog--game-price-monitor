@@ -202,6 +202,45 @@ class DBManager:
             if conn:
                 connection_pool.putconn(conn)
 
+    def buscar_resumo(self):
+        conn = None
+        cursor = None
+
+        try:
+            conn = connection_pool.getconn()
+            cursor = conn.cursor()
+
+            cursor.execute("""
+                SELECT
+                    (SELECT COUNT(*) FROM jogos),
+                    COUNT(DISTINCT produto),
+                    COUNT(*),
+                    MIN(valor),
+                    (SELECT data_verificacao
+                     FROM pricescrapers
+                     ORDER BY id DESC
+                     LIMIT 1)
+                FROM pricescrapers
+            """)
+
+            total_jogos, jogos_com_historico, total_registros, menor_preco, ultima_verificacao = (
+                cursor.fetchone()
+            )
+            return {
+                "total_jogos": total_jogos,
+                "jogos_com_historico": jogos_com_historico,
+                "total_registros": total_registros,
+                "menor_preco_registrado": menor_preco,
+                "ultima_verificacao": ultima_verificacao,
+            }
+
+        finally:
+            if cursor:
+                cursor.close()
+
+            if conn:
+                connection_pool.putconn(conn)
+
     def deletar_jogo(self, id_jogo):
         conn = None
         cursor = None

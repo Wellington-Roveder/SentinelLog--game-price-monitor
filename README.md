@@ -94,6 +94,7 @@ The list of stores returned by CheapShark is cached in Redis with a 24-hour TTL,
 | GET | `/historico/{game}` | Returns price history for a specific game |
 | POST | `/jogos` | Adds a game to the monitored list |
 | GET | `/jogos` | Lists all monitored games |
+| GET | `/resumo` | Returns general monitoring metrics |
 | DELETE | `/jogos/{id}` | Removes a game from the monitored list |
 
 All endpoints require authentication via `x-api-key` header.

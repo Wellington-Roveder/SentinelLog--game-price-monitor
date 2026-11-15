@@ -11,7 +11,7 @@ db = DBManager()
 
 app = FastAPI()
 
-API_KEY = os.getenv("INTERNAL_Api_KEY")
+API_KEY = os.getenv("INTERNAL_API_KEY") or os.getenv("INTERNAL_Api_KEY")
 
 
 class Jogos(BaseModel):
@@ -68,6 +68,18 @@ def buscar_jogo(x_api_key: str = Header()):
 
         return resultado
 
+    except Exception as e:
+        logger.error(f"Erro interno no Servidor: {e}")
+        raise HTTPException(status_code=500, detail="Erro interno no Servidor")
+
+
+@app.get("/resumo")
+def buscar_resumo(x_api_key: str = Header()):
+    if x_api_key != API_KEY:
+        raise HTTPException(status_code=401, detail="Não autorizado")
+
+    try:
+        return db.buscar_resumo()
     except Exception as e:
         logger.error(f"Erro interno no Servidor: {e}")
         raise HTTPException(status_code=500, detail="Erro interno no Servidor")

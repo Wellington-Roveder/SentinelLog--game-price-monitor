@@ -94,6 +94,7 @@ A lista de lojas retornada pela CheapShark é armazenada no Redis com TTL de 24 
 | GET | `/historico/{jogo}` | Retorna o histórico de preços de um jogo |
 | POST | `/jogos` | Adiciona um jogo à lista monitorada |
 | GET | `/jogos` | Lista todos os jogos monitorados |
+| GET | `/resumo` | Retorna métricas gerais do monitoramento |
 | DELETE | `/jogos/{id}` | Remove um jogo da lista monitorada |
 
 Todos os endpoints exigem autenticação via header `x-api-key`.
