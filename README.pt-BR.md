@@ -99,6 +99,8 @@ A lista de lojas retornada pela CheapShark é armazenada no Redis com TTL de 24 
 
 Todos os endpoints exigem autenticação via header `x-api-key`.
 
+Quando `/executar` encontra uma queda, cada promoção inclui o preço anterior, a economia, o percentual de desconto e a loja, além do nome, preço atual e status. Esses dados podem ser usados pelo N8N para personalizar os emails de alerta.
+
 ---
 
 ## 🛡️ Preparação para Produção
