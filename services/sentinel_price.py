@@ -35,12 +35,22 @@ def executar_monitor(db):
                     ultimo_preco = historico[0][0]
 
                     if preco_atual < ultimo_preco:
+                        economia = ultimo_preco - preco_atual
+                        desconto_percentual = (economia / ultimo_preco) * 100
                         logger.info(
                             f"PROMOCAO - {nome}: US${ultimo_preco} -> US${preco_atual} na loja {loja}"
                         )
                         db.salvar_preco(nome, preco_atual, loja)
                         jogos_promocao.append(
-                            {"nome": nome, "valor": preco_atual, "status": "promocao"}
+                            {
+                                "nome": nome,
+                                "valor": preco_atual,
+                                "status": "promocao",
+                                "preco_anterior": ultimo_preco,
+                                "economia": round(economia, 2),
+                                "desconto_percentual": round(desconto_percentual, 2),
+                                "loja": loja,
+                            }
                         )
 
                     elif preco_atual > ultimo_preco:

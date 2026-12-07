@@ -12,11 +12,20 @@ def test_preco_caiu(mock_time, mock_api):
         "preco_atual": 102.1,
         "deal_id": "",
     }
+    mock_api.return_value.buscar_loja.return_value = "Steam"
     mock_db.buscar_jogo.return_value = [(1, "Cyberpunk 2077")]
     mock_db.buscar_historico.return_value = [(150.0, "19/05/2026", "Steam")]
     resultado = executar_monitor(mock_db)
     assert resultado == [
-        {"nome": "Cyberpunk 2077", "valor": 102.1, "status": "promocao"}
+        {
+            "nome": "Cyberpunk 2077",
+            "valor": 102.1,
+            "status": "promocao",
+            "preco_anterior": 150.0,
+            "economia": 47.9,
+            "desconto_percentual": 31.93,
+            "loja": "Steam",
+        }
     ]
     mock_db.salvar_preco.assert_called_once()
 

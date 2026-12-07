@@ -99,6 +99,8 @@ The list of stores returned by CheapShark is cached in Redis with a 24-hour TTL,
 
 All endpoints require authentication via `x-api-key` header.
 
+When `/executar` detects a price drop, each deal includes the previous price, savings, discount percentage, and store, in addition to the game name, current price, and status. N8N can use these fields to personalize alert emails.
+
 ---
 
 ## 🛡️ Production Concerns
